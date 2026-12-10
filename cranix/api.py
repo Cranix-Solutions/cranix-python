@@ -244,6 +244,21 @@ class CrxApi:
         return self.delete("objects/config/{0}/{1}/{2}".format(
             object_type, object_id, key))
 
+    def groups_all(self):
+        return self.get("groups/all") or []
+
+    def users_all(self):
+        return self.get("users/all") or []
+
+    def hwconfs_all(self):
+        return self.get("hwconfs/all") or []
+
+    def rooms_all(self):
+        return self.get("rooms/all") or []
+
+    def devices_all(self):
+        return self.get("devices/all") or []
+
 
 _default_client = None
 
@@ -294,3 +309,23 @@ def groups_by_type(group_type):
 
 def group_names_by_type(group_type):
     return client().group_names_by_type(group_type)
+
+
+def groups_all():
+    return client().groups_all()
+
+
+def users_all():
+    return client().users_all()
+
+
+def hwconfs_all():
+    return client().hwconfs_all()
+
+
+def rooms_all():
+    return client().rooms_all()
+
+
+def devices_all():
+    return client().devices_all()

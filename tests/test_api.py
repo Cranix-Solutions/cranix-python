@@ -97,3 +97,26 @@ def test_get_configuration_strips_newline():
 def test_group_names_by_type():
     client, _ = make_client(FakeResponse(text="CLASS1\nCLASS2\n\n"))
     assert client.group_names_by_type("class") == ["CLASS1", "CLASS2"]
+
+
+def test_read_all_helpers():
+    payload = [{"name": "x"}]
+    for method, path in (
+        ("groups_all", "groups/all"),
+        ("users_all", "users/all"),
+        ("hwconfs_all", "hwconfs/all"),
+        ("rooms_all", "rooms/all"),
+        ("devices_all", "devices/all"),
+    ):
+        client, session = make_client(FakeResponse(payload=payload))
+        assert getattr(client, method)() == payload
+        assert session.calls[0][1] == "http://api.test/api/" + path
+
+
+def test_read_all_helpers_default_to_empty_list():
+    client, _ = make_client(FakeResponse(payload=None))
+    assert client.groups_all() == []
+    assert client.users_all() == []
+    assert client.hwconfs_all() == []
+    assert client.rooms_all() == []
+    assert client.devices_all() == []
